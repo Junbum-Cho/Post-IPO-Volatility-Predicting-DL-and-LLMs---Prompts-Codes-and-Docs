@@ -1,0 +1,18 @@
+{
+  "loss": 2.2004138231277466,
+  "type_acc": 0.5,
+  "type_macro_f1": 0.3392857142857143,
+  "peak_pct_mae": 0.08323099464178085,
+  "peak_pct_medae": 0.07011730223894119,
+  "peak_price_mae": 42.11812973022461,
+  "peak_price_medae": 1.577317237854004,
+  "peak_day_mae_exp": 4.411209583282471,
+  "peak_day_medae_exp": 3.9833877086639404,
+  "peak_day_mae_mode": 1.0,
+  "USS_peak": 0.4821507619243134,
+  "USS_days": -0.807370828070082,
+  "peak_smape": 57.25030030440818,
+  "peak_base_smape": 110.55399157706245,
+  "day_smape": 119.28647461916071,
+  "day_base_smape": 65.99999998148333
+}

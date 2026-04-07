@@ -1,0 +1,112 @@
+{
+  "config": {
+    "DATA_DIR": "/content/drive/MyDrive/Finance 3 - v2 Revised Manuscript/Deep Learning Training Files",
+    "HOLDOUT_DIR": "/content/drive/MyDrive/Finance 3 - v2 Revised Manuscript/Deep Learning Validation Files (Long Schema)",
+    "SAVE_DIR": "/content/drive/MyDrive/Finance 3 - v2 Revised Manuscript/Deep Learning Evaluation Results/LSTM",
+    "SPLIT_MANIFEST_PATH": null,
+    "MANIFEST_DEV_ROLE": "dev84",
+    "MANIFEST_HOLDOUT_ROLE": "holdout20",
+    "MODEL_CKPT_PATH": null,
+    "EVAL_DIR": null,
+    "INFER_DIR": null,
+    "RUN_TRAIN": true,
+    "INFERENCE_ONLY": false,
+    "RUN_BLOCKED_CV": true,
+    "RUN_FINAL_HOLDOUT": true,
+    "RUN_EVAL_AFTER_TRAIN": false,
+    "RUN_INFERENCE_AFTER_TRAIN": false,
+    "SEED": 42,
+    "NUM_TYPES": 4,
+    "INPUT_DAYS": 5,
+    "MIN_REQUIRED_DAYS": 5,
+    "USE_FEATURE_SUMMARIES": true,
+    "IMPUTE_VOLUME": true,
+    "N_FOLDS": 5,
+    "VAL_FRACTION": 0.2,
+    "VAL_MIN_SIZE": 3,
+    "EPOCHS": 120,
+    "LR": 0.0005,
+    "WEIGHT_DECAY": 0.0001,
+    "BATCH_SIZE": 16,
+    "PATIENCE": 15,
+    "GRAD_CLIP": 1.0,
+    "USE_WEIGHTED_SAMPLER": false,
+    "LABEL_SMOOTHING": 0.03,
+    "DAY_TARGET_SIGMA": 1.2,
+    "HID": 128,
+    "HEAD_HID": 96,
+    "DROPOUT": 0.15,
+    "NUM_LSTM_LAYERS": 1,
+    "BIDIRECTIONAL": false,
+    "FUTURE_DECODER_HID": 128,
+    "W_TYPE": 0.35,
+    "W_PEAK": 1.25,
+    "W_PEAK_DAY": 0.75,
+    "W_TROUGH": 0.1,
+    "W_TROUGH_DAY": 0.05,
+    "W_BINARIES": 0.05,
+    "W_MONTH_END": 0.05,
+    "W_FUTURE_SUMMARY": 0.05,
+    "W_FUTURE_PATH": 0.02,
+    "FINAL_REFIT_USE_COSINE": true,
+    "FINAL_REFIT_MIN_LR": 1e-05,
+    "EXPORT_OOF_CSV": true,
+    "EXPORT_HOLDOUT_CSV": true,
+    "EXPORT_TORCHSCRIPT": true
+  },
+  "architecture": "single_lstm_monthaware",
+  "feature_order": [
+    "open_rel",
+    "high_rel",
+    "low_rel",
+    "close_rel",
+    "range_rel",
+    "log_ret",
+    "volume_z",
+    "frac_above_ipo",
+    "slope_close_rel",
+    "early_ext_order",
+    "mean_range_rel",
+    "up_down_vol_ratio"
+  ],
+  "future_channels": [
+    "close_rel",
+    "high_rel",
+    "low_rel",
+    "volume_z_full"
+  ],
+  "future_summary_names": [
+    "future_mean_close_rel",
+    "future_max_high_rel",
+    "future_min_low_rel",
+    "future_realized_vol",
+    "future_mean_range_rel"
+  ],
+  "max_day_global": 23,
+  "class_weights": [
+    0.6155697703361511,
+    1.2311395406723022,
+    1.0208070278167725,
+    1.132483720779419
+  ],
+  "baseline": {
+    "peak_pct_median": 0.3499999940395355,
+    "peak_day_median": 2.0
+  },
+  "split": {
+    "n_train": 84,
+    "n_val": 20,
+    "split_manifest_path": null
+  },
+  "final_refit": {
+    "fixed_epochs_used": 25,
+    "blocked_cv_best_epochs": [
+      25,
+      48,
+      18,
+      18,
+      46
+    ],
+    "final_refit_use_cosine": true
+  }
+}
